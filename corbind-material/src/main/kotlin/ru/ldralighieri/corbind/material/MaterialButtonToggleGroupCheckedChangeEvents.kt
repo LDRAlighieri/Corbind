@@ -153,5 +153,7 @@ private fun listener(
     scope: CoroutineScope,
     emitter: (MaterialButtonCheckedChangeEvent) -> Boolean,
 ) = MaterialButtonToggleGroup.OnButtonCheckedListener { _, checkedId, isChecked ->
-    if (scope.isActive) emitter(MaterialButtonCheckedChangeEvent(checkedId, isChecked))
+    if (scope.isActive) {
+        val _ = emitter(MaterialButtonCheckedChangeEvent(checkedId, isChecked))
+    }
 }

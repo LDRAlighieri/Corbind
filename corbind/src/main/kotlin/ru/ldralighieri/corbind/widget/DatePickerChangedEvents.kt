@@ -71,7 +71,7 @@ fun DatePicker.dateChangeEvents(
         for (event in channel) action(event)
     }
 
-    events.corbindEventEmitter(scope)(DateChangedEvent(this, year, month, dayOfMonth))
+    val _ = events.corbindEventEmitter(scope)(DateChangedEvent(this, year, month, dayOfMonth))
     setOnDateChangedListener(listener(scope, events.corbindEventEmitter(scope)))
     events.invokeOnCloseOnMain { setOnDateChangedListener(null) }
 }
@@ -168,6 +168,6 @@ private fun listener(
     emitter: (DateChangedEvent) -> Boolean,
 ) = DatePicker.OnDateChangedListener { view, year, monthOfYear, dayOfMonth ->
     if (scope.isActive) {
-        emitter(DateChangedEvent(view, year, monthOfYear, dayOfMonth))
+        val _ = emitter(DateChangedEvent(view, year, monthOfYear, dayOfMonth))
     }
 }

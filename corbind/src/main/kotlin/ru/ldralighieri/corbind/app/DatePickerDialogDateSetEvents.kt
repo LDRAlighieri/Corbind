@@ -151,6 +151,6 @@ private fun listener(
     emitter: (DatePickerDialogSetEvent) -> Boolean,
 ) = DatePickerDialog.OnDateSetListener { view, year, month, dayOfMonth ->
     if (scope.isActive) {
-        emitter(DatePickerDialogSetEvent(view, year, month, dayOfMonth))
+        val _ = emitter(DatePickerDialogSetEvent(view, year, month, dayOfMonth))
     }
 }

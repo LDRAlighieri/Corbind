@@ -125,5 +125,7 @@ private fun listener(
     scope: CoroutineScope,
     emitter: (Int) -> Boolean,
 ) = AppBarLayout.OnOffsetChangedListener { _, verticalOffset ->
-    if (scope.isActive) emitter(verticalOffset)
+    if (scope.isActive) {
+        val _ = emitter(verticalOffset)
+    }
 }

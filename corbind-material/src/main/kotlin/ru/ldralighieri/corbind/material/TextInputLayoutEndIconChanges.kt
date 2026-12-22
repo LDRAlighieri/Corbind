@@ -129,5 +129,7 @@ private fun listener(
     scope: CoroutineScope,
     emitter: (Int) -> Boolean,
 ) = TextInputLayout.OnEndIconChangedListener { _, previousIcon ->
-    if (scope.isActive) emitter(previousIcon)
+    if (scope.isActive) {
+        val _ = emitter(previousIcon)
+    }
 }

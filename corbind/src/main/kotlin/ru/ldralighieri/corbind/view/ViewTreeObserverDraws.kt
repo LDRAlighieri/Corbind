@@ -126,5 +126,7 @@ private fun listener(
     scope: CoroutineScope,
     emitter: (Unit) -> Boolean,
 ) = ViewTreeObserver.OnDrawListener {
-    if (scope.isActive) emitter(Unit)
+    if (scope.isActive) {
+        val _ = emitter(Unit)
+    }
 }

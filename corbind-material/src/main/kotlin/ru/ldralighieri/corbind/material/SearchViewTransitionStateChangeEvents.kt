@@ -137,6 +137,6 @@ private fun listener(
     emitter: (SearchViewTransitionStateChangeEvent) -> Boolean,
 ) = SearchView.TransitionListener { searchView, previousState, newState ->
     if (scope.isActive) {
-        emitter(SearchViewTransitionStateChangeEvent(searchView, previousState, newState))
+        val _ = emitter(SearchViewTransitionStateChangeEvent(searchView, previousState, newState))
     }
 }

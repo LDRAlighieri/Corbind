@@ -59,7 +59,7 @@ fun <T : Adapter> T.dataChanges(
         for (adapter in channel) action(adapter)
     }
 
-    events.corbindEventEmitter(scope)(this)
+    val _ = events.corbindEventEmitter(scope)(this)
     val dataSetObserver = observer(scope, this, events.corbindEventEmitter(scope))
     registerDataSetObserver(dataSetObserver)
     events.invokeOnCloseOnMain { unregisterDataSetObserver(dataSetObserver) }
@@ -148,6 +148,8 @@ private fun <T : Adapter> observer(
 ) = object : DataSetObserver() {
 
     override fun onChanged() {
-        if (scope.isActive) emitter(adapter)
+        if (scope.isActive) {
+            val _ = emitter(adapter)
+        }
     }
 }

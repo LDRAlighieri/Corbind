@@ -59,7 +59,7 @@ fun <T : RecyclerView.Adapter<out RecyclerView.ViewHolder>> T.dataChanges(
         for (adapter in channel) action(adapter)
     }
 
-    events.corbindEventEmitter(scope)(this)
+    val _ = events.corbindEventEmitter(scope)(this)
     val dataObserver = observer(scope, this, events.corbindEventEmitter(scope))
     registerAdapterDataObserver(dataObserver)
     events.invokeOnCloseOnMain { unregisterAdapterDataObserver(dataObserver) }
@@ -151,6 +151,8 @@ private fun <T : RecyclerView.Adapter<out RecyclerView.ViewHolder>> observer(
 ) = object : RecyclerView.AdapterDataObserver() {
 
     override fun onChanged() {
-        if (scope.isActive) emitter(adapter)
+        if (scope.isActive) {
+            val _ = emitter(adapter)
+        }
     }
 }

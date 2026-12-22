@@ -58,7 +58,7 @@ fun Slider.valueChanges(
         for (value in channel) action(value)
     }
 
-    events.corbindEventEmitter(scope)(value)
+    val _ = events.corbindEventEmitter(scope)(value)
     val listener = listener(scope, events.corbindEventEmitter(scope))
     addOnChangeListener(listener)
     events.invokeOnCloseOnMain { removeOnChangeListener(listener) }
@@ -144,5 +144,7 @@ private fun listener(
     scope: CoroutineScope,
     emitter: (Float) -> Boolean,
 ) = Slider.OnChangeListener { _, value, _ ->
-    if (scope.isActive) emitter(value)
+    if (scope.isActive) {
+        val _ = emitter(value)
+    }
 }

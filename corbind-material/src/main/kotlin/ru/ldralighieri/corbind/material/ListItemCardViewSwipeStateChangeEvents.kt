@@ -119,7 +119,7 @@ private fun swipeStateEventCallback(
         revealGravity: Int,
     ) where T : View, T : RevealableListItem {
         if (scope.isActive) {
-            emitter(ListItemSwipeStateChangeEvent(cardView, newState, activeRevealableListItem, revealGravity))
+            val _ = emitter(ListItemSwipeStateChangeEvent(cardView, newState, activeRevealableListItem, revealGravity))
         }
     }
 }

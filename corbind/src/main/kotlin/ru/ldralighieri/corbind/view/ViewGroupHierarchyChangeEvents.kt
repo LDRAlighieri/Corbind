@@ -184,6 +184,8 @@ private fun listener(
     override fun onChildViewRemoved(parent: View, child: View) = onEvent(ViewGroupHierarchyChildViewRemoveEvent(viewGroup, child))
 
     private fun onEvent(event: ViewGroupHierarchyChangeEvent) {
-        if (scope.isActive) emitter(event)
+        if (scope.isActive) {
+            val _ = emitter(event)
+        }
     }
 }

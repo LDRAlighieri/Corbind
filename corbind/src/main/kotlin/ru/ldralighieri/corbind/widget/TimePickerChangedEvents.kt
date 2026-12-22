@@ -67,7 +67,7 @@ fun TimePicker.timeChangeEvents(
         for (event in channel) action(event)
     }
 
-    events.corbindEventEmitter(scope)(TimeChangedEvent(this, hour, minute))
+    val _ = events.corbindEventEmitter(scope)(TimeChangedEvent(this, hour, minute))
     setOnTimeChangedListener(listener(scope, events.corbindEventEmitter(scope)))
     events.invokeOnCloseOnMain { setOnTimeChangedListener(null) }
 }
@@ -161,6 +161,6 @@ private fun listener(
     emitter: (TimeChangedEvent) -> Boolean,
 ) = TimePicker.OnTimeChangedListener { view, hourOfDay, minute ->
     if (scope.isActive) {
-        emitter(TimeChangedEvent(view, hourOfDay, minute))
+        val _ = emitter(TimeChangedEvent(view, hourOfDay, minute))
     }
 }

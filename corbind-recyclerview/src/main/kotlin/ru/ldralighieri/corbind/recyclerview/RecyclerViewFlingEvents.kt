@@ -145,7 +145,7 @@ private fun listener(
 
     override fun onFling(velocityX: Int, velocityY: Int): Boolean {
         if (scope.isActive) {
-            emitter(RecyclerViewFlingEvent(recyclerView, velocityX, velocityY))
+            val _ = emitter(RecyclerViewFlingEvent(recyclerView, velocityX, velocityY))
         }
         return false
     }

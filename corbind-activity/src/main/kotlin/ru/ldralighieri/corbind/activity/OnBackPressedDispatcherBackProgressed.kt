@@ -157,7 +157,9 @@ private fun OnBackPressedDispatcher.callback(
         private val mainHandler = Handler(Looper.getMainLooper())
 
         override fun handleOnBackProgressed(backEvent: BackEventCompat) {
-            if (scope.isActive) emitter(backEvent.progress)
+            if (scope.isActive) {
+                val _ = emitter(backEvent.progress)
+            }
         }
 
         override fun handleOnBackPressed() {

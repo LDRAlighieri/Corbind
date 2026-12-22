@@ -126,6 +126,8 @@ private fun callback(
     emitter: (Int) -> Boolean,
 ) = object : Snackbar.Callback() {
     override fun onDismissed(transientBottomBar: Snackbar, event: Int) {
-        if (scope.isActive) emitter(event)
+        if (scope.isActive) {
+            val _ = emitter(event)
+        }
     }
 }

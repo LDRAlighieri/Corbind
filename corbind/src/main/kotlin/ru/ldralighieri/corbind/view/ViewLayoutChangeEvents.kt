@@ -139,7 +139,7 @@ private fun listener(
     emitter: (ViewLayoutChangeEvent) -> Boolean,
 ) = View.OnLayoutChangeListener { v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom ->
     if (scope.isActive) {
-        emitter(
+        val _ = emitter(
             ViewLayoutChangeEvent(
                 view = v,
                 left = left,

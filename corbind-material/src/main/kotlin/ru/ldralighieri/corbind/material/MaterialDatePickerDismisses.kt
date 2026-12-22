@@ -129,5 +129,7 @@ private fun listener(
     scope: CoroutineScope,
     emitter: (Unit) -> Boolean,
 ) = DialogInterface.OnDismissListener {
-    if (scope.isActive) emitter(Unit)
+    if (scope.isActive) {
+        val _ = emitter(Unit)
+    }
 }

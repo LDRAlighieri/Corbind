@@ -79,7 +79,7 @@ fun SeekBar.changeEvents(
         for (event in channel) action(event)
     }
 
-    events.corbindEventEmitter(scope)(initialValue(this))
+    val _ = events.corbindEventEmitter(scope)(initialValue(this))
     setOnSeekBarChangeListener(listener(scope, events.corbindEventEmitter(scope)))
     events.invokeOnCloseOnMain { setOnSeekBarChangeListener(null) }
 }
@@ -216,6 +216,8 @@ private fun listener(
     }
 
     private fun onEvent(event: SeekBarChangeEvent) {
-        if (scope.isActive) emitter(event)
+        if (scope.isActive) {
+            val _ = emitter(event)
+        }
     }
 }

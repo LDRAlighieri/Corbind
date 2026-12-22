@@ -138,7 +138,7 @@ private fun listener(
     emitter: (Unit) -> Boolean,
 ) = ViewTreeObserver.OnPreDrawListener {
     if (scope.isActive) {
-        emitter(Unit)
+        val _ = emitter(Unit)
         return@OnPreDrawListener proceedDrawingPass()
     }
     return@OnPreDrawListener true

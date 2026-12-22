@@ -61,7 +61,7 @@ fun View.stateChanges(
     }
 
     val behavior = getBottomSheetBehavior()
-    events.corbindEventEmitter(scope)(behavior.state)
+    val _ = events.corbindEventEmitter(scope)(behavior.state)
     val callback = callback(scope, events.corbindEventEmitter(scope))
     behavior.addBottomSheetCallback(callback)
     events.invokeOnCloseOnMain { behavior.removeBottomSheetCallback(callback) }
@@ -159,7 +159,9 @@ private fun callback(
 ) = object : BottomSheetBehavior.BottomSheetCallback() {
 
     override fun onStateChanged(bottomSheet: View, newState: Int) {
-        if (scope.isActive) emitter(newState)
+        if (scope.isActive) {
+            val _ = emitter(newState)
+        }
     }
 
     override fun onSlide(bottomSheet: View, slideOffset: Float) = Unit

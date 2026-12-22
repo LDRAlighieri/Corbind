@@ -107,7 +107,9 @@ private fun swipeOffsetCallback(
 ) = object : ListItemCardView.SwipeCallback() {
 
     override fun onSwipe(swipeOffset: Int) {
-        if (scope.isActive) emitter(swipeOffset)
+        if (scope.isActive) {
+            val _ = emitter(swipeOffset)
+        }
     }
 
     override fun <T> onSwipeStateChanged(

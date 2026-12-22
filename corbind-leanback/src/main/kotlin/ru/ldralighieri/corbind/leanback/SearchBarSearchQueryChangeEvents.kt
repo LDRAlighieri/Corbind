@@ -201,6 +201,8 @@ private fun listener(
     }
 
     private fun onEvent(event: SearchBarSearchQueryEvent) {
-        if (scope.isActive) emitter(event)
+        if (scope.isActive) {
+            val _ = emitter(event)
+        }
     }
 }

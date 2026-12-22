@@ -54,7 +54,7 @@ class InitialValueFlowEmitter<T> internal constructor(
             check(!initialValueSent) { "Initial value has already been sent" }
             scope.sendInitialValue(value)
             while (pendingValues.isNotEmpty()) {
-                eventEmitter(pendingValues.removeFirst().value)
+                val _ = eventEmitter(pendingValues.removeFirst().value)
             }
             initialValueSent = true
         }

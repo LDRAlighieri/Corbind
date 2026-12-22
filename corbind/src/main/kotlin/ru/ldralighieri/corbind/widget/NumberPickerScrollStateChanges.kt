@@ -134,5 +134,7 @@ private fun listener(
     scope: CoroutineScope,
     emitter: (Int) -> Boolean,
 ) = NumberPicker.OnScrollListener { _, scrollState ->
-    if (scope.isActive) emitter(scrollState)
+    if (scope.isActive) {
+        val _ = emitter(scrollState)
+    }
 }

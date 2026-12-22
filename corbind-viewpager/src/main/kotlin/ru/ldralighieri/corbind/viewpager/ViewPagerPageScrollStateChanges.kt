@@ -130,6 +130,8 @@ private fun listener(
     override fun onPageSelected(position: Int) = Unit
 
     override fun onPageScrollStateChanged(state: Int) {
-        if (scope.isActive) emitter(state)
+        if (scope.isActive) {
+            val _ = emitter(state)
+        }
     }
 }

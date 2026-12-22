@@ -126,6 +126,8 @@ private fun callback(
     emitter: (Snackbar) -> Boolean,
 ) = object : Snackbar.Callback() {
     override fun onShown(sb: Snackbar) {
-        if (scope.isActive) emitter(sb)
+        if (scope.isActive) {
+            val _ = emitter(sb)
+        }
     }
 }

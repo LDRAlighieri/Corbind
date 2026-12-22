@@ -68,7 +68,7 @@ fun TextView.beforeTextChangeEvents(
         for (event in channel) action(event)
     }
 
-    events.corbindEventEmitter(scope)(initialValue(this))
+    val _ = events.corbindEventEmitter(scope)(initialValue(this))
     val listener = listener(scope, this, events.corbindEventEmitter(scope))
     addTextChangedListener(listener)
     events.invokeOnCloseOnMain { removeTextChangedListener(listener) }
@@ -160,7 +160,7 @@ private fun listener(
 
     override fun beforeTextChanged(s: CharSequence, start: Int, count: Int, after: Int) {
         if (scope.isActive) {
-            emitter(TextViewBeforeTextChangeEvent(textView, s, start, count, after))
+            val _ = emitter(TextViewBeforeTextChangeEvent(textView, s, start, count, after))
         }
     }
 

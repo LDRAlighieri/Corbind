@@ -65,7 +65,7 @@ fun MaterialButtonToggleGroup.buttonCheckedChanges(
     }
 
     checkSelectionMode(this)
-    events.corbindEventEmitter(scope)(checkedButtonId)
+    val _ = events.corbindEventEmitter(scope)(checkedButtonId)
     val listener = listener(this, scope, events.corbindEventEmitter(scope))
     addOnButtonCheckedListener(listener)
     events.invokeOnCloseOnMain { removeOnButtonCheckedListener(listener) }
@@ -183,12 +183,12 @@ private fun listener(
             when {
                 checkedId != lastChecked && isChecked -> {
                     lastChecked = checkedId
-                    emitter(lastChecked)
+                    val _ = emitter(lastChecked)
                 }
 
                 checkedId == lastChecked && !isChecked -> {
                     lastChecked = View.NO_ID
-                    emitter(lastChecked)
+                    val _ = emitter(lastChecked)
                 }
             }
         }

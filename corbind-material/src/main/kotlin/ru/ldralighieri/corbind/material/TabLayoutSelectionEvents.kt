@@ -196,7 +196,7 @@ private fun setInitialValue(
 ) {
     val index = tabLayout.selectedTabPosition
     if (index != -1) {
-        emitter(TabLayoutSelectionSelectedEvent(tabLayout, tabLayout.getTabAt(index)!!))
+        val _ = emitter(TabLayoutSelectionSelectedEvent(tabLayout, tabLayout.getTabAt(index)!!))
     }
 }
 
@@ -220,6 +220,8 @@ private fun listener(
     }
 
     private fun onEvent(event: TabLayoutSelectionEvent) {
-        if (scope.isActive) emitter(event)
+        if (scope.isActive) {
+            val _ = emitter(event)
+        }
     }
 }

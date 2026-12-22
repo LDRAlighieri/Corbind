@@ -65,7 +65,7 @@ fun Slider.valueChangeEvents(
         for (event in channel) action(event)
     }
 
-    val event = initialValue(this@valueChangeEvents).also { events.corbindEventEmitter(scope)(it) }
+    val event = initialValue(this@valueChangeEvents).also { val _ = events.corbindEventEmitter(scope)(it) }
     val listener = listener(scope, events.corbindEventEmitter(scope)).apply { previousValue = event.previousValue }
     addOnChangeListener(listener)
     events.invokeOnCloseOnMain { removeOnChangeListener(listener) }
@@ -168,7 +168,7 @@ private fun listener(
         if (scope.isActive) {
             val event = SliderChangeEvent(slider, value, previousValue, fromUser)
             previousValue = value
-            emitter(event)
+            val _ = emitter(event)
         }
     }
 }

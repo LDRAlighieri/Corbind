@@ -135,5 +135,7 @@ private fun listener(
     scope: CoroutineScope,
     emitter: (MenuItem) -> Boolean,
 ) = NavigationBarView.OnItemReselectedListener {
-    if (scope.isActive) emitter(it)
+    if (scope.isActive) {
+        val _ = emitter(it)
+    }
 }

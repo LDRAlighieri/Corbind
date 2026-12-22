@@ -67,7 +67,7 @@ fun RatingBar.ratingChangeEvents(
         for (event in channel) action(event)
     }
 
-    events.corbindEventEmitter(scope)(initialValue(this))
+    val _ = events.corbindEventEmitter(scope)(initialValue(this))
     onRatingBarChangeListener = listener(scope, events.corbindEventEmitter(scope))
     events.invokeOnCloseOnMain { onRatingBarChangeListener = null }
 }
@@ -164,6 +164,6 @@ private fun listener(
     emitter: (RatingBarChangeEvent) -> Boolean,
 ) = RatingBar.OnRatingBarChangeListener { ratingBar, rating, fromUser ->
     if (scope.isActive) {
-        emitter(RatingBarChangeEvent(ratingBar, rating, fromUser))
+        val _ = emitter(RatingBarChangeEvent(ratingBar, rating, fromUser))
     }
 }

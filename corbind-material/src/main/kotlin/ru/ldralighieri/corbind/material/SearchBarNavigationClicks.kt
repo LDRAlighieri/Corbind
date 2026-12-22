@@ -135,5 +135,7 @@ private fun listener(
     scope: CoroutineScope,
     emitter: (Unit) -> Boolean,
 ) = View.OnClickListener {
-    if (scope.isActive) emitter(Unit)
+    if (scope.isActive) {
+        val _ = emitter(Unit)
+    }
 }

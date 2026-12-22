@@ -125,5 +125,7 @@ private fun observer(
     scope: CoroutineScope,
     emitter: (Lifecycle.Event) -> Boolean,
 ) = LifecycleEventObserver { _, event ->
-    if (scope.isActive) emitter(event)
+    if (scope.isActive) {
+        val _ = emitter(event)
+    }
 }

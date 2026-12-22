@@ -156,7 +156,7 @@ private fun setInitialValue(
 ) {
     for (item in navigationBarView.menu) {
         if (item.isChecked) {
-            emitter(item)
+            val _ = emitter(item)
             break
         }
     }

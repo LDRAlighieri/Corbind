@@ -127,6 +127,8 @@ private fun listener(
 ) = object : RecyclerView.OnScrollListener() {
 
     override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
-        if (scope.isActive) emitter(newState)
+        if (scope.isActive) {
+            val _ = emitter(newState)
+        }
     }
 }

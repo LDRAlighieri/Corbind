@@ -58,7 +58,7 @@ fun ViewPager.pageSelections(
         for (position in channel) action(position)
     }
 
-    events.corbindEventEmitter(scope)(currentItem)
+    val _ = events.corbindEventEmitter(scope)(currentItem)
     val listener = listener(scope, events.corbindEventEmitter(scope))
     addOnPageChangeListener(listener)
     events.invokeOnCloseOnMain { removeOnPageChangeListener(listener) }
@@ -149,7 +149,9 @@ private fun listener(
     override fun onPageScrolled(position: Int, positionOffset: Float, positionOffsetPixels: Int) = Unit
 
     override fun onPageSelected(position: Int) {
-        if (scope.isActive) emitter(position)
+        if (scope.isActive) {
+            val _ = emitter(position)
+        }
     }
 
     override fun onPageScrollStateChanged(state: Int) = Unit

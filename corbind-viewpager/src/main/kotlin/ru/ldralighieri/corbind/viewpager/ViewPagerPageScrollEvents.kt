@@ -143,7 +143,7 @@ private fun listener(
                 positionOffset = positionOffset,
                 positionOffsetPixels = positionOffsetPixels,
             )
-            emitter(event)
+            val _ = emitter(event)
         }
     }
 

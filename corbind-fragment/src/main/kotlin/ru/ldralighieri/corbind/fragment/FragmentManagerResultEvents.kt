@@ -163,5 +163,7 @@ private fun listener(
     scope: CoroutineScope,
     emitter: (FragmentResultEvent) -> Boolean,
 ) = { requestKey: String, bundle: Bundle ->
-    if (scope.isActive) emitter(FragmentResultEvent(requestKey, bundle))
+    if (scope.isActive) {
+        val _ = emitter(FragmentResultEvent(requestKey, bundle))
+    }
 }

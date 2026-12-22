@@ -61,7 +61,7 @@ fun View.focusChanges(
         for (focus in channel) action(focus)
     }
 
-    events.corbindEventEmitter(scope)(hasFocus())
+    val _ = events.corbindEventEmitter(scope)(hasFocus())
     onFocusChangeListener = listener(scope, events.corbindEventEmitter(scope))
     events.invokeOnCloseOnMain { onFocusChangeListener = null }
 }
@@ -153,5 +153,7 @@ private fun listener(
     scope: CoroutineScope,
     emitter: (Boolean) -> Boolean,
 ) = View.OnFocusChangeListener { _, hasFocus ->
-    if (scope.isActive) emitter(hasFocus)
+    if (scope.isActive) {
+        val _ = emitter(hasFocus)
+    }
 }

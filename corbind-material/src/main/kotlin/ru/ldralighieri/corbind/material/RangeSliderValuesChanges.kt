@@ -58,7 +58,7 @@ fun RangeSlider.valuesChanges(
         for (values in channel) action(values)
     }
 
-    events.corbindEventEmitter(scope)(values)
+    val _ = events.corbindEventEmitter(scope)(values)
     val listener = listener(scope, events.corbindEventEmitter(scope))
     addOnChangeListener(listener)
     events.invokeOnCloseOnMain { removeOnChangeListener(listener) }
@@ -144,5 +144,7 @@ private fun listener(
     scope: CoroutineScope,
     emitter: (List<Float>) -> Boolean,
 ) = RangeSlider.OnChangeListener { slider, _, _ ->
-    if (scope.isActive) emitter(slider.values)
+    if (scope.isActive) {
+        val _ = emitter(slider.values)
+    }
 }

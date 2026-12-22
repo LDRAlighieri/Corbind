@@ -61,7 +61,7 @@ fun MaterialButton.checkedChanges(
     }
 
     checkCheckableState(this)
-    events.corbindEventEmitter(scope)(isChecked)
+    val _ = events.corbindEventEmitter(scope)(isChecked)
     val listener = listener(scope, events.corbindEventEmitter(scope))
     addOnCheckedChangeListener(listener)
     events.invokeOnCloseOnMain { removeOnCheckedChangeListener(listener) }
@@ -159,5 +159,7 @@ private fun listener(
     scope: CoroutineScope,
     emitter: (Boolean) -> Boolean,
 ) = MaterialButton.OnCheckedChangeListener { _, isChecked ->
-    if (scope.isActive) emitter(isChecked)
+    if (scope.isActive) {
+        val _ = emitter(isChecked)
+    }
 }

@@ -169,6 +169,8 @@ private fun listener(
     override fun onViewDetachedFromWindow(v: View) = onEvent(ViewAttachDetachedEvent(v))
 
     private fun onEvent(event: ViewAttachEvent) {
-        if (scope.isActive) emitter(event)
+        if (scope.isActive) {
+            val _ = emitter(event)
+        }
     }
 }
