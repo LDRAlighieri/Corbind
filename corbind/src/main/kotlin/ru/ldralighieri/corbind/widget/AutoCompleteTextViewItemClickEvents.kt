@@ -138,6 +138,6 @@ private fun listener(
     emitter: (AdapterViewItemClickEvent) -> Boolean,
 ) = AdapterView.OnItemClickListener { parent, view: View?, position, id ->
     if (scope.isActive) {
-        emitter(AdapterViewItemClickEvent(parent, view, position, id))
+        val _ = emitter(AdapterViewItemClickEvent(parent, view, position, id))
     }
 }

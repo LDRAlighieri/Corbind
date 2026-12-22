@@ -135,7 +135,9 @@ private fun listener(
     scope: CoroutineScope,
     emitter: (Unit) -> Boolean,
 ) = ViewTreeObserver.OnGlobalLayoutListener {
-    if (scope.isActive) emitter(Unit)
+    if (scope.isActive) {
+        val _ = emitter(Unit)
+    }
 }
 
 private fun View.removeOnGlobalLayoutListener(

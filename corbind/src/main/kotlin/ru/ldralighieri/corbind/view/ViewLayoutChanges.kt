@@ -123,5 +123,7 @@ private fun listener(
     scope: CoroutineScope,
     emitter: (Unit) -> Boolean,
 ) = View.OnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
-    if (scope.isActive) emitter(Unit)
+    if (scope.isActive) {
+        val _ = emitter(Unit)
+    }
 }

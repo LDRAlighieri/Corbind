@@ -109,6 +109,8 @@ private fun swipeStateCallback(
         activeRevealableListItem: T,
         revealGravity: Int,
     ) where T : View, T : RevealableListItem {
-        if (scope.isActive) emitter(newState)
+        if (scope.isActive) {
+            val _ = emitter(newState)
+        }
     }
 }

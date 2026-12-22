@@ -126,5 +126,7 @@ private fun listener(
     scope: CoroutineScope,
     emitter: (NavDestination) -> Boolean,
 ) = NavController.OnDestinationChangedListener { _, destination, _ ->
-    if (scope.isActive) emitter(destination)
+    if (scope.isActive) {
+        val _ = emitter(destination)
+    }
 }

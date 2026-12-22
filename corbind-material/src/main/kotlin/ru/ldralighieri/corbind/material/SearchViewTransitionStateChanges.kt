@@ -126,5 +126,7 @@ private fun listener(
     scope: CoroutineScope,
     emitter: (SearchView.TransitionState) -> Boolean,
 ) = SearchView.TransitionListener { _, _, newState ->
-    if (scope.isActive) emitter(newState)
+    if (scope.isActive) {
+        val _ = emitter(newState)
+    }
 }

@@ -159,5 +159,7 @@ private fun listener(
     scope: CoroutineScope,
     emitter: (Int) -> Boolean,
 ) = HideBottomViewOnScrollBehavior.OnScrollStateChangedListener { _, newState ->
-    if (scope.isActive) emitter(newState)
+    if (scope.isActive) {
+        val _ = emitter(newState)
+    }
 }

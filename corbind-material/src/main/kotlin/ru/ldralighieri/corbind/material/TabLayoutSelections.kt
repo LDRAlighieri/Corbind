@@ -144,7 +144,9 @@ private fun setInitialValue(
     emitter: (TabLayout.Tab) -> Boolean,
 ) {
     val index = tabLayout.selectedTabPosition
-    if (index != -1) emitter(tabLayout.getTabAt(index)!!)
+    if (index != -1) {
+        val _ = emitter(tabLayout.getTabAt(index)!!)
+    }
 }
 
 @CheckResult
@@ -154,7 +156,9 @@ private fun listener(
 ) = object : TabLayout.OnTabSelectedListener {
 
     override fun onTabSelected(tab: TabLayout.Tab) {
-        if (scope.isActive) emitter(tab)
+        if (scope.isActive) {
+            val _ = emitter(tab)
+        }
     }
 
     override fun onTabReselected(tab: TabLayout.Tab) = Unit

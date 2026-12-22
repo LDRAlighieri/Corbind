@@ -69,7 +69,7 @@ fun CalendarView.dateChangeEvents(
         for (event in channel) action(event)
     }
 
-    events.corbindEventEmitter(scope)(initialValue(this))
+    val _ = events.corbindEventEmitter(scope)(initialValue(this))
     setOnDateChangeListener(listener(scope, events.corbindEventEmitter(scope)))
     events.invokeOnCloseOnMain { setOnDateChangeListener(null) }
 }
@@ -172,6 +172,6 @@ private fun listener(
     emitter: (CalendarViewDateChangeEvent) -> Boolean,
 ) = CalendarView.OnDateChangeListener { view, year, month, dayOfMonth ->
     if (scope.isActive) {
-        emitter(CalendarViewDateChangeEvent(view, year, month, dayOfMonth))
+        val _ = emitter(CalendarViewDateChangeEvent(view, year, month, dayOfMonth))
     }
 }

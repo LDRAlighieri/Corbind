@@ -67,7 +67,7 @@ fun NumberPicker.valueChangeEvents(
         for (event in channel) action(event)
     }
 
-    events.corbindEventEmitter(scope)(NumberPickerValueChangeEvent(this, value, value))
+    val _ = events.corbindEventEmitter(scope)(NumberPickerValueChangeEvent(this, value, value))
     setOnValueChangedListener(listener(scope, events.corbindEventEmitter(scope)))
     events.invokeOnCloseOnMain { setOnValueChangedListener(null) }
 }
@@ -163,6 +163,6 @@ private fun listener(
     emitter: (NumberPickerValueChangeEvent) -> Boolean,
 ) = NumberPicker.OnValueChangeListener { picker, oldVal, newVal ->
     if (scope.isActive) {
-        emitter(NumberPickerValueChangeEvent(picker, oldVal, newVal))
+        val _ = emitter(NumberPickerValueChangeEvent(picker, oldVal, newVal))
     }
 }

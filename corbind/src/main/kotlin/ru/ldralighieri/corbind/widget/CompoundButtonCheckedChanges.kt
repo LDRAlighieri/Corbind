@@ -61,7 +61,7 @@ fun CompoundButton.checkedChanges(
         for (checked in channel) action(checked)
     }
 
-    events.corbindEventEmitter(scope)(isChecked)
+    val _ = events.corbindEventEmitter(scope)(isChecked)
     setOnCheckedChangeListener(listener(scope, events.corbindEventEmitter(scope)))
     events.invokeOnCloseOnMain { setOnCheckedChangeListener(null) }
 }
@@ -153,5 +153,7 @@ private fun listener(
     scope: CoroutineScope,
     emitter: (Boolean) -> Boolean,
 ) = CompoundButton.OnCheckedChangeListener { _, isChecked ->
-    if (scope.isActive) emitter(isChecked)
+    if (scope.isActive) {
+        val _ = emitter(isChecked)
+    }
 }

@@ -61,7 +61,7 @@ fun ChipGroup.checkedChanges(
         for (checkedId in channel) action(checkedId)
     }
 
-    events.corbindEventEmitter(scope)(checkedChipIds)
+    val _ = events.corbindEventEmitter(scope)(checkedChipIds)
     setOnCheckedStateChangeListener(listener(scope, events.corbindEventEmitter(scope)))
     events.invokeOnCloseOnMain { setOnCheckedStateChangeListener(null) }
 }
@@ -155,5 +155,7 @@ private fun listener(
     scope: CoroutineScope,
     emitter: (List<Int>) -> Boolean,
 ) = ChipGroup.OnCheckedStateChangeListener { _, checkedIds ->
-    if (scope.isActive) emitter(checkedIds)
+    if (scope.isActive) {
+        val _ = emitter(checkedIds)
+    }
 }

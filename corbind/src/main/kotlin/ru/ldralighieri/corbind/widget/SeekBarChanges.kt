@@ -51,7 +51,7 @@ private fun SeekBar.changes(
         for (progress in channel) action(progress)
     }
 
-    events.corbindEventEmitter(scope)(progress)
+    val _ = events.corbindEventEmitter(scope)(progress)
     setOnSeekBarChangeListener(listener(scope, shouldBeFromUser, events.corbindEventEmitter(scope)))
     events.invokeOnCloseOnMain { setOnSeekBarChangeListener(null) }
 }
@@ -362,7 +362,7 @@ private fun listener(
 
     override fun onProgressChanged(seekBar: SeekBar, progress: Int, fromUser: Boolean) {
         if (scope.isActive && (shouldBeFromUser == null || shouldBeFromUser == fromUser)) {
-            emitter(progress)
+            val _ = emitter(progress)
         }
     }
 

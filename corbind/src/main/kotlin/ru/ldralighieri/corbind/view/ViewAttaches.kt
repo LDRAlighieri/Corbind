@@ -214,10 +214,14 @@ private fun listener(
 ) = object : View.OnAttachStateChangeListener {
 
     override fun onViewDetachedFromWindow(v: View) {
-        if (callOnAttach && scope.isActive) emitter(Unit)
+        if (callOnAttach && scope.isActive) {
+            val _ = emitter(Unit)
+        }
     }
 
     override fun onViewAttachedToWindow(v: View) {
-        if (!callOnAttach && scope.isActive) emitter(Unit)
+        if (!callOnAttach && scope.isActive) {
+            val _ = emitter(Unit)
+        }
     }
 }

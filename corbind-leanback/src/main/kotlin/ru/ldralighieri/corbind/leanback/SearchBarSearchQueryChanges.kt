@@ -137,7 +137,9 @@ private fun listener(
 ) = object : SearchBar.SearchBarListener {
 
     override fun onSearchQueryChange(query: String) {
-        if (scope.isActive) emitter(query)
+        if (scope.isActive) {
+            val _ = emitter(query)
+        }
     }
 
     override fun onSearchQuerySubmit(query: String) = Unit

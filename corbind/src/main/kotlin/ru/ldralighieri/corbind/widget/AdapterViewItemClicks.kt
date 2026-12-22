@@ -136,5 +136,7 @@ private fun listener(
     scope: CoroutineScope,
     emitter: (Int) -> Boolean,
 ) = AdapterView.OnItemClickListener { _, _: View?, position, _ ->
-    if (scope.isActive) emitter(position)
+    if (scope.isActive) {
+        val _ = emitter(position)
+    }
 }

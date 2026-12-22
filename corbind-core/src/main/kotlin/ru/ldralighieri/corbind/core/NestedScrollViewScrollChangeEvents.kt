@@ -138,6 +138,6 @@ private fun listener(
     emitter: (ViewScrollChangeEvent) -> Boolean,
 ) = NestedScrollView.OnScrollChangeListener { v, scrollX, scrollY, oldScrollX, oldScrollY ->
     if (scope.isActive) {
-        emitter(ViewScrollChangeEvent(v, scrollX, scrollY, oldScrollX, oldScrollY))
+        val _ = emitter(ViewScrollChangeEvent(v, scrollX, scrollY, oldScrollX, oldScrollY))
     }
 }

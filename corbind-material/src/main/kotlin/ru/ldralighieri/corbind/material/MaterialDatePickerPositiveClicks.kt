@@ -126,5 +126,7 @@ private fun <S> listener(
     scope: CoroutineScope,
     emitter: (S) -> Boolean,
 ) = MaterialPickerOnPositiveButtonClickListener<S> { selection ->
-    if (scope.isActive) emitter(selection)
+    if (scope.isActive) {
+        val _ = emitter(selection)
+    }
 }

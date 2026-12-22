@@ -149,6 +149,8 @@ private fun listener(
     override fun onDismiss(view: View) = Unit
 
     override fun onDragStateChanged(state: Int) {
-        if (scope.isActive) emitter(state)
+        if (scope.isActive) {
+            val _ = emitter(state)
+        }
     }
 }

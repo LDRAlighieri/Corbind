@@ -62,7 +62,7 @@ fun View.sideSheetStateChanges(
     }
 
     val behavior = getSideSheetBehavior()
-    events.corbindEventEmitter(scope)(behavior.state)
+    val _ = events.corbindEventEmitter(scope)(behavior.state)
     val callback = callback(scope, events.corbindEventEmitter(scope))
     behavior.addCallback(callback)
     events.invokeOnCloseOnMain { behavior.removeCallback(callback) }
@@ -160,7 +160,9 @@ private fun callback(
 ) = object : SideSheetCallback() {
 
     override fun onStateChanged(sheet: View, newState: Int) {
-        if (scope.isActive) emitter(newState)
+        if (scope.isActive) {
+            val _ = emitter(newState)
+        }
     }
 
     override fun onSlide(sheet: View, slideOffset: Float) = Unit

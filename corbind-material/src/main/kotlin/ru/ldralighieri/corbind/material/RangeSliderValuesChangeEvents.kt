@@ -68,7 +68,7 @@ fun RangeSlider.valuesChangeEvents(
         for (event in channel) action(event)
     }
 
-    val event = initialValue(this@valuesChangeEvents).also { events.corbindEventEmitter(scope)(it) }
+    val event = initialValue(this@valuesChangeEvents).also { val _ = events.corbindEventEmitter(scope)(it) }
     val listener = listener(scope, events.corbindEventEmitter(scope)).apply { previousValues = event.previousValues }
     addOnChangeListener(listener)
     events.invokeOnCloseOnMain { removeOnChangeListener(listener) }
@@ -181,7 +181,7 @@ private fun listener(
                 RangeSliderChangeEvent(slider, changedSide, values, previousValues, fromUser)
 
             previousValues = values
-            emitter(event)
+            val _ = emitter(event)
         }
     }
 }

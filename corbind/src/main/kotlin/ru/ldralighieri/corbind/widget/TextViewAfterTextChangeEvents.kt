@@ -65,7 +65,7 @@ fun TextView.afterTextChangeEvents(
         for (event in channel) action(event)
     }
 
-    events.corbindEventEmitter(scope)(initialValue(this))
+    val _ = events.corbindEventEmitter(scope)(initialValue(this))
     val listener = listener(scope, this, events.corbindEventEmitter(scope))
     addTextChangedListener(listener)
     events.invokeOnCloseOnMain { removeTextChangedListener(listener) }
@@ -162,7 +162,7 @@ private fun listener(
 
     override fun afterTextChanged(s: Editable) {
         if (scope.isActive) {
-            emitter(TextViewAfterTextChangeEvent(textView, s))
+            val _ = emitter(TextViewAfterTextChangeEvent(textView, s))
         }
     }
 }

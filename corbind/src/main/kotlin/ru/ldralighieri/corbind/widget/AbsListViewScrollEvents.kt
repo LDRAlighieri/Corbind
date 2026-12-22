@@ -156,7 +156,7 @@ private fun listener(
                 visibleItemCount = absListView.childCount,
                 totalItemCount = absListView.count,
             )
-            emitter(event)
+            val _ = emitter(event)
         }
     }
 
@@ -174,7 +174,7 @@ private fun listener(
                 visibleItemCount = visibleItemCount,
                 totalItemCount = totalItemCount,
             )
-            emitter(event)
+            val _ = emitter(event)
         }
     }
 }

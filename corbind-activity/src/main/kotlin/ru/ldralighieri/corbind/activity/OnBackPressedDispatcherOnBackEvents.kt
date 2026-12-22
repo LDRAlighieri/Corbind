@@ -176,6 +176,8 @@ private fun callback(
     override fun handleOnBackProgressed(backEvent: BackEventCompat) = onEvent(OnBackProgressed(backEvent))
 
     private fun onEvent(event: OnBackEvent) {
-        if (scope.isActive) emitter(event)
+        if (scope.isActive) {
+            val _ = emitter(event)
+        }
     }
 }

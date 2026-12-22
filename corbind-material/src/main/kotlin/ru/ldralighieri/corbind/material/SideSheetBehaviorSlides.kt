@@ -133,7 +133,9 @@ private fun callback(
 ) = object : SideSheetCallback() {
 
     override fun onSlide(sheet: View, slideOffset: Float) {
-        if (scope.isActive) emitter(slideOffset)
+        if (scope.isActive) {
+            val _ = emitter(slideOffset)
+        }
     }
 
     override fun onStateChanged(sheet: View, newState: Int) = Unit

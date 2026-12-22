@@ -129,7 +129,9 @@ private fun listener(
 ) = object : SlidingPaneLayout.PanelSlideListener {
 
     override fun onPanelSlide(panel: View, slideOffset: Float) {
-        if (scope.isActive) emitter(slideOffset)
+        if (scope.isActive) {
+            val _ = emitter(slideOffset)
+        }
     }
 
     override fun onPanelOpened(panel: View) = Unit

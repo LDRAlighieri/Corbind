@@ -184,5 +184,7 @@ private fun listener(
     scope: CoroutineScope,
     emitter: (Int) -> Boolean,
 ) = View.OnSystemUiVisibilityChangeListener {
-    if (scope.isActive) emitter(it)
+    if (scope.isActive) {
+        val _ = emitter(it)
+    }
 }

@@ -130,6 +130,8 @@ private fun listener(
     override fun onStopTrackingTouch(slider: RangeSlider) = onEvent(false)
 
     private fun onEvent(event: Boolean) {
-        if (scope.isActive) emitter(event)
+        if (scope.isActive) {
+            val _ = emitter(event)
+        }
     }
 }

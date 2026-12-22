@@ -62,7 +62,7 @@ fun RadioGroup.checkedChanges(
         for (checkedId in channel) action(checkedId)
     }
 
-    events.corbindEventEmitter(scope)(checkedRadioButtonId)
+    val _ = events.corbindEventEmitter(scope)(checkedRadioButtonId)
     setOnCheckedChangeListener(listener(scope, events.corbindEventEmitter(scope)))
     events.invokeOnCloseOnMain { setOnCheckedChangeListener(null) }
 }
@@ -161,7 +161,7 @@ private fun listener(
     override fun onCheckedChanged(group: RadioGroup, checkedId: Int) {
         if (scope.isActive && checkedId != lastChecked) {
             lastChecked = checkedId
-            emitter(checkedId)
+            val _ = emitter(checkedId)
         }
     }
 }

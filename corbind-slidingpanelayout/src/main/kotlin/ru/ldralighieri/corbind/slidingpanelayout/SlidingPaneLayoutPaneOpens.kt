@@ -59,7 +59,7 @@ fun SlidingPaneLayout.panelOpens(
         for (event in channel) action(event)
     }
 
-    events.corbindEventEmitter(scope)(isOpen)
+    val _ = events.corbindEventEmitter(scope)(isOpen)
     val listener = listener(scope, events.corbindEventEmitter(scope))
     addPanelSlideListener(listener)
     events.invokeOnCloseOnMain { removePanelSlideListener(listener) }
@@ -152,6 +152,8 @@ private fun listener(
     override fun onPanelClosed(panel: View) = onEvent(false)
 
     private fun onEvent(event: Boolean) {
-        if (scope.isActive) emitter(event)
+        if (scope.isActive) {
+            val _ = emitter(event)
+        }
     }
 }

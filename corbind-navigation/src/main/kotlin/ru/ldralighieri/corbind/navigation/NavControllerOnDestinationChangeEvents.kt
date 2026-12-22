@@ -139,6 +139,6 @@ private fun listener(
     emitter: (NavControllerOnDestinationChangeEvent) -> Boolean,
 ) = NavController.OnDestinationChangedListener { controller, destination, arguments ->
     if (scope.isActive) {
-        emitter(NavControllerOnDestinationChangeEvent(controller, destination, arguments))
+        val _ = emitter(NavControllerOnDestinationChangeEvent(controller, destination, arguments))
     }
 }

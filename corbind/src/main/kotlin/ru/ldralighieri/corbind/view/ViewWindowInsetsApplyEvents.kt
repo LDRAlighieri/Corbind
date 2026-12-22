@@ -144,6 +144,8 @@ private fun listener(
     scope: CoroutineScope,
     emitter: (WindowInsetsEvent) -> Boolean,
 ) = View.OnApplyWindowInsetsListener { v, insets ->
-    if (scope.isActive) emitter(WindowInsetsEvent(v, insets))
+    if (scope.isActive) {
+        val _ = emitter(WindowInsetsEvent(v, insets))
+    }
     insets
 }

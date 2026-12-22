@@ -67,7 +67,7 @@ fun SearchView.queryTextChangeEvents(
         for (event in channel) action(event)
     }
 
-    events.corbindEventEmitter(scope)(SearchViewQueryTextEvent(this, query, false))
+    val _ = events.corbindEventEmitter(scope)(SearchViewQueryTextEvent(this, query, false))
     setOnQueryTextListener(listener(scope, this, events.corbindEventEmitter(scope)))
     events.invokeOnCloseOnMain { setOnQueryTextListener(null) }
 }

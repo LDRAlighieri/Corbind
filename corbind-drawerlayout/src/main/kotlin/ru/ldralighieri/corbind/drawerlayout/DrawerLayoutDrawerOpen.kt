@@ -61,7 +61,7 @@ fun DrawerLayout.drawerOpens(
         for (open in channel) action(open)
     }
 
-    events.corbindEventEmitter(scope)(isDrawerOpen(gravity))
+    val _ = events.corbindEventEmitter(scope)(isDrawerOpen(gravity))
     val listener = listener(scope, gravity, events.corbindEventEmitter(scope))
     addDrawerListener(listener)
     events.invokeOnCloseOnMain { removeDrawerListener(listener) }
@@ -163,7 +163,9 @@ private fun listener(
     private fun onEvent(drawerView: View, opened: Boolean) {
         if (scope.isActive) {
             val drawerGravity = (drawerView.layoutParams as DrawerLayout.LayoutParams).gravity
-            if (drawerGravity == gravity) emitter(opened)
+            if (drawerGravity == gravity) {
+                val _ = emitter(opened)
+            }
         }
     }
 }

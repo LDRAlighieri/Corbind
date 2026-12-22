@@ -63,7 +63,7 @@ fun <T : Adapter> AdapterView<T>.itemSelections(
         for (position in channel) action(position)
     }
 
-    events.corbindEventEmitter(scope)(selectedItemPosition)
+    val _ = events.corbindEventEmitter(scope)(selectedItemPosition)
     onItemSelectedListener = listener(scope, events.corbindEventEmitter(scope))
     events.invokeOnCloseOnMain { onItemSelectedListener = null }
 }
@@ -165,6 +165,8 @@ private fun listener(
     override fun onNothingSelected(parent: AdapterView<*>) = onEvent(AdapterView.INVALID_POSITION)
 
     private fun onEvent(position: Int) {
-        if (scope.isActive) emitter(position)
+        if (scope.isActive) {
+            val _ = emitter(position)
+        }
     }
 }

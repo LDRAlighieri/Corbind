@@ -135,6 +135,8 @@ private fun callback(
 ) = object : OnBackPressedCallback(true) {
 
     override fun handleOnBackPressed() {
-        if (scope.isActive) emitter(Unit)
+        if (scope.isActive) {
+            val _ = emitter(Unit)
+        }
     }
 }

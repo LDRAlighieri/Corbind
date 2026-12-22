@@ -61,7 +61,7 @@ fun MaterialCardView.checkedChanges(
     }
 
     checkCheckableState(this)
-    events.corbindEventEmitter(scope)(isChecked)
+    val _ = events.corbindEventEmitter(scope)(isChecked)
     val listener = listener(scope, events.corbindEventEmitter(scope))
     setOnCheckedChangeListener(listener)
     events.invokeOnCloseOnMain { setOnCheckedChangeListener(null) }
@@ -158,5 +158,7 @@ private fun listener(
     scope: CoroutineScope,
     emitter: (Boolean) -> Boolean,
 ) = MaterialCardView.OnCheckedChangeListener { _, isChecked ->
-    if (scope.isActive) emitter(isChecked)
+    if (scope.isActive) {
+        val _ = emitter(isChecked)
+    }
 }

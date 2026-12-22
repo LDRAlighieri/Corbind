@@ -148,7 +148,9 @@ private fun listener(
 ) = object : SwipeDismissBehavior.OnDismissListener {
 
     override fun onDismiss(view: View) {
-        if (scope.isActive) emitter(view)
+        if (scope.isActive) {
+            val _ = emitter(view)
+        }
     }
 
     override fun onDragStateChanged(state: Int) = Unit

@@ -78,7 +78,7 @@ fun <T : Adapter> AdapterView<T>.selectionEvents(
         for (event in channel) action(event)
     }
 
-    events.corbindEventEmitter(scope)(initialValue(this))
+    val _ = events.corbindEventEmitter(scope)(initialValue(this))
     onItemSelectedListener = listener(scope, events.corbindEventEmitter(scope))
     events.invokeOnCloseOnMain { onItemSelectedListener = null }
 }
@@ -218,6 +218,8 @@ private fun listener(
     }
 
     private fun onEvent(event: AdapterViewSelectionEvent) {
-        if (scope.isActive) emitter(event)
+        if (scope.isActive) {
+            val _ = emitter(event)
+        }
     }
 }

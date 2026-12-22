@@ -133,5 +133,7 @@ private fun listener(
     scope: CoroutineScope,
     emitter: (RectF) -> Boolean,
 ) = OnMaskChangedListener { maskRect ->
-    if (scope.isActive) emitter(maskRect)
+    if (scope.isActive) {
+        val _ = emitter(maskRect)
+    }
 }

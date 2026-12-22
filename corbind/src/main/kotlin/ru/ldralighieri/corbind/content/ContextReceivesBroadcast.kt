@@ -166,6 +166,8 @@ private fun receiver(
 ) = object : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
-        if (scope.isActive) emitter(intent)
+        if (scope.isActive) {
+            val _ = emitter(intent)
+        }
     }
 }

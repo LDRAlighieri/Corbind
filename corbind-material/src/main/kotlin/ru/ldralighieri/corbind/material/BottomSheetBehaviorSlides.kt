@@ -132,7 +132,9 @@ private fun callback(
 ) = object : BottomSheetBehavior.BottomSheetCallback() {
 
     override fun onSlide(bottomSheet: View, slideOffset: Float) {
-        if (scope.isActive) emitter(slideOffset)
+        if (scope.isActive) {
+            val _ = emitter(slideOffset)
+        }
     }
 
     override fun onStateChanged(bottomSheet: View, newState: Int) = Unit
